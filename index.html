@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unlock Reward</title>
+
+<!-- GOOGLE ANALYTICS -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F3LEC2EK4M"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-F3LEC2EK4M');
+</script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+body{
+  background:#0b0f1a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* CARD */
+.card{
+  width:100%;
+  max-width:420px;
+  background:#111827;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+}
+
+/* CONTENT */
+.content{
+  padding:20px;
+}
+
+/* TITLE */
+.title{
+  color:#fff;
+  text-align:center;
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+/* INPUT */
+.input{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  margin-bottom:10px;
+  font-size:15px;
+}
+
+/* TIMER */
+.timer{
+  text-align:center;
+  color:#00ffd5;
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+/* BUTTON */
+.btn{
+  width:100%;
+  padding:16px;
+  border-radius:30px;
+  border:none;
+  font-size:16px;
+  font-weight:600;
+  color:#000;
+  background:linear-gradient(45deg,#00f0ff,#00ff9d);
+}
+
+.btn:active{
+  transform:scale(0.96);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <img src="https://img.sanishtech.com/u/c87f71d842b4fa5bce2570774609b252.jpg">
+
+  <div class="content">
+    <div class="title">Unlock Your Reward</div>
+
+    <input class="input" id="username" type="text" placeholder="Enter username">
+
+    <div class="timer">⏳ Offer expires in <span id="countdown">2:00</span></div>
+
+    <button class="btn" onclick="goLink()">Verify Now</button>
+  </div>
+
+</div>
+
+<script>
+// TRACK INPUT
+let tracked = false;
+document.getElementById("username").addEventListener("input",()=>{
+  if(!tracked){
+    gtag('event','input_started');
+    tracked = true;
+  }
+});
+
+// CLICK
+function goLink(){
+  gtag('event','click_verify');
+  window.location.href="https://appchecker.space/cl/i/271x3k";
+}
+
+// TIMER
+let time = 120;
+const el = document.getElementById("countdown");
+
+setInterval(()=>{
+  let m = Math.floor(time/60);
+  let s = time%60;
+  el.innerHTML = m + ":" + (s<10?"0":"") + s;
+  if(time>0) time--;
+},1000);
+</script>
+
+</body>
+</html>
